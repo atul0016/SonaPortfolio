@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Instructions - Sonali's Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .status {
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        
+        .status.warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        ol {
+            margin-left: 1.5rem;
+        }
+        
+        li {
+            margin: 0.8rem 0;
+            line-height: 1.6;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .file-path {
+            background: #1e1e1e;
+            color: #4ec9b0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .checklist li {
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+        
+        .highlight {
+            background: #ffeb3b;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Portfolio Setup Instructions</h1>
+        
+        <div class="status warning">
+            <strong>⚠️ IMPORTANT:</strong> You need to add Sonali's photo before the website displays correctly!
+        </div>
+        
+        <h2>📋 Quick Setup Checklist</h2>
+        <ul class="checklist">
+            <li>Save the professional photo provided in the chat</li>
+            <li>Rename it to <code>sonali-photo.png</code></li>
+            <li>Move it to the <code>assets</code> folder</li>
+            <li>Open <code>index.html</code> in your browser</li>
+            <li>Enjoy the beautiful portfolio! 🎉</li>
+        </ul>
+        
+        <h2>📸 Step 1: Add the Photo</h2>
+        <div class="status info">
+            The photo should be saved with this exact path:
+        </div>
+        <div class="file-path">
+            SonaPortfolio/assets/sonali-photo.png
+        </div>
+        
+        <p><strong>Photo Requirements:</strong></p>
+        <ol>
+            <li><strong>Format:</strong> PNG (transparent background preferred) or JPG</li>
+            <li><strong>Size:</strong> At least 800x800 pixels for best quality</li>
+            <li><strong>Type:</strong> Professional headshot or portrait</li>
+            <li><strong>Filename:</strong> Must be exactly <code>sonali-photo.png</code></li>
+        </ol>
+        
+        <h2>🌐 Step 2: Open the Website</h2>
+        <p>Once you've added the photo, simply:</p>
+        <ol>
+            <li>Navigate to the project folder</li>
+            <li>Double-click on <code>index.html</code></li>
+            <li>Or right-click and choose "Open with" your browser</li>
+        </ol>
+        
+        <h2>📝 Step 3: Customize (Optional)</h2>
+        <p>You can customize the portfolio by editing:</p>
+        <ol>
+            <li><strong>Content:</strong> Edit <code>index.html</code> to change text and information</li>
+            <li><strong>Colors:</strong> Edit <code>styles.css</code> to change the color scheme</li>
+            <li><strong>Features:</strong> Check <code>README.md</code> for detailed customization options</li>
+        </ol>
+        
+        <div class="status success">
+            <strong>✅ All Files Ready!</strong> The portfolio includes:
+            <ul style="margin-top: 0.5rem;">
+                <li>Modern, animated design ✨</li>
+                <li>Fully responsive layout 📱</li>
+                <li>Professional sections (About, Services, Experience, Skills, Contact) 📄</li>
+                <li>Contact form with validation 📧</li>
+                <li>Smooth animations and effects 🎭</li>
+            </ul>
+        </div>
+        
+        <h2>🚀 Deployment Options</h2>
+        <p>When you're ready to publish:</p>
+        <ol>
+            <li><strong>GitHub Pages:</strong> Free hosting via GitHub</li>
+            <li><strong>Netlify:</strong> Drag-and-drop deployment</li>
+            <li><strong>Vercel:</strong> One-click deployment</li>
+            <li><strong>Web Hosting:</strong> Upload via FTP to any hosting provider</li>
+        </ol>
+        
+        <p>See <code>README.md</code> for detailed deployment instructions.</p>
+        
+        <div class="status info">
+            <strong>📚 Need Help?</strong><br>
+            Check the <code>README.md</code> file for comprehensive documentation, troubleshooting tips, and advanced customization options.
+        </div>
+        
+        <a href="index.html" class="btn">🎨 View Portfolio →</a>
+    </div>
+</body>
+</html>

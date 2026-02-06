@@ -1,0 +1,43 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient Background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="800" fill="url(#bgGradient)"/>
+  
+  <!-- Grid Pattern -->
+  <rect width="800" height="800" fill="url(#grid)"/>
+  
+  <!-- Profile Circle Background -->
+  <circle cx="400" cy="350" r="180" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="4"/>
+  
+  <!-- User Icon - Head -->
+  <circle cx="400" cy="320" r="60" fill="rgba(255,255,255,0.9)"/>
+  
+  <!-- User Icon - Body (simplified) -->
+  <path d="M 310 480 Q 310 410 400 410 Q 490 410 490 480 L 490 500 Q 490 520 470 520 L 330 520 Q 310 520 310 500 Z" fill="rgba(255,255,255,0.9)"/>
+  
+  <!-- Decorative accounting icons -->
+  <text x="150" y="150" font-size="40" fill="white" opacity="0.6">🧮</text>
+  <text x="650" y="150" font-size="40" fill="white" opacity="0.6">📊</text>
+  <text x="150" y="650" font-size="40" fill="white" opacity="0.6">💰</text>
+  <text x="650" y="650" font-size="40" fill="white" opacity="0.6">📄</text>
+  
+  <!-- Name Text -->
+  <text x="400" y="600" font-family="Arial, sans-serif" font-size="60" font-weight="bold" fill="white" text-anchor="middle">SONALI</text>
+  
+  <!-- Title Text -->
+  <text x="400" y="650" font-family="Arial, sans-serif" font-size="30" fill="white" text-anchor="middle" opacity="0.9">Accounting Manager</text>
+  
+  <!-- Subtitle -->
+  <text x="400" y="690" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle" opacity="0.7">Financial Excellence</text>
+</svg>

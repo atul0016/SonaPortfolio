@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Placeholder Photo</title>
+</head>
+<body>
+    <canvas id="canvas" width="800" height="800"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Create gradient background
+        const gradient = ctx.createLinearGradient(0, 0, 800, 800);
+        gradient.addColorStop(0, '#2563EB');
+        gradient.addColorStop(0.5, '#7C3AED');
+        gradient.addColorStop(1, '#EC4899');
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 800, 800);
+        
+        // Add circle for face area
+        ctx.beginPath();
+        ctx.arc(400, 400, 250, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.fill();
+        
+        // Add text
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 80px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('SONALI', 400, 380);
+        
+        ctx.font = '40px Arial';
+        ctx.fillText('Accounts Manager', 400, 450);
+        
+        // Download
+        const link = document.createElement('a');
+        link.download = 'sonali-photo.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    </script>
+</body>
+</html>

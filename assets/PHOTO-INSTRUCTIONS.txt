@@ -1,0 +1,41 @@
+📸 ADD YOUR PHOTO HERE!
+===========================
+
+REQUIRED FILE: sonali-photo.png
+
+📍 Location: Save your professional photo in THIS folder (assets)
+📝 Filename: sonali-photo.png (exactly as written)
+📐 Recommended Size: At least 800x800 pixels
+🖼️ Format: PNG or JPG (PNG preferred for quality)
+
+---
+
+🎯 QUICK STEPS:
+
+1. Open the file: generate-placeholder.html (in this folder)
+2. Click "Generate Placeholder" button
+3. Right-click the image and "Save Image As..."
+4. Save as "sonali-photo.png" in this folder
+
+This creates a temporary placeholder so your website works immediately!
+
+---
+
+⭐ LATER:
+
+Replace the placeholder with your actual professional photo:
+- Use a high-quality photo with good lighting
+- Professional attire recommended
+- Clear face visibility
+- Neutral or office background
+- Square format works best
+
+---
+
+💡 TIP: You can use the photo from the chat conversation!
+Just right-click it, save to this folder as "sonali-photo.png"
+
+---
+
+Need Help?
+Check the main README.md file for more detailed instructions.

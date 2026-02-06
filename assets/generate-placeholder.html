@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Placeholder Image</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        .instructions {
+            background: #f0f4ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .instructions ol {
+            line-height: 1.8;
+        }
+        .instructions code {
+            background: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        canvas {
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            margin: 1rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            color: #856404;
+        }
+        .success {
+            background: #d1e7dd;
+            border: 2px solid #0f5132;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            color: #0f5132;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Profile Photo Placeholder</h1>
+        
+        <div class="instructions">
+            <h3>🎯 Quick Instructions</h3>
+            <ol>
+                <li>Click <strong>"Generate Placeholder"</strong> below to create a temporary profile image</li>
+                <li>Right-click the image and select <strong>"Save Image As..."</strong></li>
+                <li>Save it as <code>sonali-photo.png</code> in this same folder (assets)</li>
+                <li>Later, replace it with your actual professional photo!</li>
+            </ol>
+        </div>
+
+        <canvas id="canvas" width="800" height="800"></canvas>
+        
+        <div>
+            <button onclick="generatePlaceholder()">🎨 Generate Placeholder</button>
+            <button onclick="downloadImage()">💾 Download Image</button>
+        </div>
+
+        <div class="warning">
+            ⚠️ This is a temporary placeholder. Replace with your actual professional photo for best results!
+        </div>
+
+        <div class="success" id="successMsg">
+            ✅ Placeholder generated! Right-click the image above and save as "sonali-photo.png"
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function generatePlaceholder() {
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 800, 800);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(0.5, '#764ba2');
+            gradient.addColorStop(1, '#667eea');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 800, 800);
+
+            // Add some professional accounting-themed elements
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 2;
+            
+            // Draw grid pattern
+            for (let i = 0; i < 800; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, 800);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(800, i);
+                ctx.stroke();
+            }
+
+            // Draw circle for profile area
+            ctx.beginPath();
+            ctx.arc(400, 350, 180, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // Draw user icon
+            // Head
+            ctx.beginPath();
+            ctx.arc(400, 320, 60, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fill();
+
+            // Body
+            ctx.beginPath();
+            ctx.arc(400, 480, 90, Math.PI, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fill();
+
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 60px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('SONALI', 400, 600);
+
+            ctx.font = '30px Arial';
+            ctx.fillText('Accounting Manager', 400, 650);
+
+            // Add small accounting icons
+            ctx.font = '40px Arial';
+            // Calculator icon (simplified)
+            ctx.fillText('🧮', 150, 150);
+            // Chart icon
+            ctx.fillText('📊', 650, 150);
+            // Money icon
+            ctx.fillText('💰', 150, 650);
+            // Document icon
+            ctx.fillText('📄', 650, 650);
+
+            // Show success message
+            document.getElementById('successMsg').style.display = 'block';
+        }
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'sonali-photo.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Auto-generate on page load
+        window.onload = generatePlaceholder;
+    </script>
+</body>
+</html>

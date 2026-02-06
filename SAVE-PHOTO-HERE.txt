@@ -1,0 +1,54 @@
+**IMPORTANT: SAVE THE PHOTO FROM THE CHAT** 
+
+I can see the professional photo attached to the conversation, but I cannot directly save it to the file system. 
+
+**YOU NEED TO:**
+
+1. **Save the image from this chat/conversation**
+   - The professional photo of Sonali in a black business suit
+   - Right-click on the image and select "Save image as..."
+
+2. **Rename the file to:** `sonali-photo.png`
+
+3. **Save it in this location:**
+   ```
+   d:\CUSTOMS\SonaPortfolio\assets\sonali-photo.png
+   ```
+
+4. **Alternative formats:**
+   - If you save as JPG, update both instances in index.html:
+   - Line 82 and Line 136: change `.png` to `.jpg`
+
+---
+
+**The image shows:**
+- Professional woman in black business suit
+- White blouse underneath
+- Professional background
+- High quality portrait
+
+**Recommended image specs:**
+- Minimum size: 800x800 pixels
+- Format: PNG (preferred) or JPG
+- Quality: High resolution
+- Background: Transparent or professional
+
+---
+
+**Once you've saved the image, the portfolio will be complete!**
+
+Then you can:
+1. Open `index.html` in your browser
+2. Or double-click `open-portfolio.bat` (Windows)
+3. Or open `SETUP.html` for more instructions
+
+---
+
+✅ **Everything else is ready!**
+- HTML ✓
+- CSS ✓  
+- JavaScript ✓
+- Animations ✓
+- Documentation ✓
+
+Just need the photo! 📸
