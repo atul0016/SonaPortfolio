@@ -732,35 +732,23 @@ function createInteractiveStats() {
     
     statItems.forEach((item, index) => {
         const statNumber = item.querySelector('.stat-number');
-        const statLabel = item.querySelector('.stat-label');
         const statBar = item.querySelector('.stat-bar-fill');
-        
-        // Get current values
-        const maxValue = parseInt(statNumber.getAttribute('data-count'));
-        const currentWidth = parseInt(statBar.style.width);
         
         // Make stats interactive on hover
         item.addEventListener('mouseenter', () => {
-            item.style.transform = 'translateY(-10px) scale(1.05)';
-            statBar.style.width = '100%';
-            statBar.style.boxShadow = '0 0 30px rgba(37, 99, 235, 0.8)';
+            item.style.transform = 'translateY(-5px) scale(1.05)';
+            if (statBar) {
+                statBar.style.width = '100%';
+                statBar.style.boxShadow = '0 0 30px rgba(37, 99, 235, 0.8)';
+            }
         });
         
         item.addEventListener('mouseleave', () => {
             item.style.transform = 'translateY(0) scale(1)';
-            statBar.style.width = currentWidth + '%';
-            statBar.style.boxShadow = '';
-        });
-        
-        // Add pulsing effect
-        setInterval(() => {
-            if (!item.matches(':hover')) {
-                item.style.transform = 'scale(1.02)';
-                setTimeout(() => {
-                    item.style.transform = 'scale(1)';
-                }, 300);
+            if (statBar) {
+                statBar.style.boxShadow = '';
             }
-        }, 3000 + (index * 1000));
+        });
     });
 }
 
