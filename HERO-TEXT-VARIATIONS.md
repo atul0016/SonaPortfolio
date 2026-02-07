@@ -64,7 +64,7 @@ Premium copywriting options for Sonali's portfolio hero section
 
 ### Option 1: Achievement-Focused (Current) ⭐
 ```
-I'm Sonali—Gold Medalist CA Inter who's helped 50+ businesses unlock ₹10L+ in tax savings annually. 
+I'm Sonali—Gold Medalist who's helped 50+ businesses unlock ₹10L+ in tax savings annually. 
 From GST optimization to international compliance, I transform your financial chaos into crystal-clear profit strategies.
 "Because your books deserve more than just balance—they deserve brilliance."
 ```
@@ -72,7 +72,7 @@ From GST optimization to international compliance, I transform your financial ch
 ### Option 2: Problem-Solution Narrative
 ```
 Most businesses overpay taxes by 15-30% because they treat accounting as paperwork, not strategy. 
-As a Gold Medalist CA Inter with ₹50Cr+ in returns filed, I've mastered the art of turning compliance into competitive advantage.
+As a Gold Medalist with ₹50Cr+ in returns filed, I've mastered the art of turning compliance into competitive advantage.
 Whether it's GST optimization, international taxation, or growth-stage CFO advisory—I bring precision that pays.
 ```
 
@@ -85,7 +85,7 @@ my clients save an average ₹10L+ annually while staying audit-proof. Gold meda
 
 ### Option 4: Storytelling Approach
 ```
-When I topped my CA Inter with gold, I realized something: Accounting isn't about the past—it's about engineering the future.
+When I topped my Commerce degree with gold, I realized something: Accounting isn't about the past—it's about engineering the future.
 Today, I help ambitious businesses like yours turn tax complexity into strategic advantage. ₹50Cr+ filed. Zero compliance issues. 
 And clients who sleep better knowing their finances aren't just managed—they're optimized for growth.
 ```
@@ -93,7 +93,7 @@ And clients who sleep better knowing their finances aren't just managed—they'r
 ### Option 5: Direct & Confident
 ```
 Here's what I do differently: While other accountants file your returns, I engineer your tax savings.
-Gold Medalist CA Inter | ₹50Cr+ Returns Filed | 50+ Businesses Transformed
+Gold Medalist | ₹50Cr+ Returns Filed | 50+ Businesses Transformed
 I specialize in turning complicated GST, international taxation, and compliance chaos into clean, profitable systems.
 Your growth shouldn't wait for tax season. Let's get strategic.
 ```
@@ -101,7 +101,7 @@ Your growth shouldn't wait for tax season. Let's get strategic.
 ### Option 6: Benefit-Heavy
 ```
 Imagine: Zero late fees. Zero compliance anxiety. And an extra ₹10L+ in your bank annually.
-That's what happens when you work with a CA who treats your business like it's her own.
+That's what happens when you work with an accountant who treats your business like it's her own.
 Gold medalist precision + 3 years of real-world expertise = Financial strategies that actually scale your business.
 From tax planning to GST mastery, I've got you covered.
 ```
@@ -113,7 +113,7 @@ From tax planning to GST mastery, I've got you covered.
 1. **"Because your books deserve more than just balance—they deserve brilliance."** ⭐ (Current)
 2. **"Tax planning isn't about paying less. It's about building more."**
 3. **"In finance, average advice costs millions. Precision saves them."**
-4. **"Your business deserves a CA who thinks like a CFO."**
+4. **"Your business deserves an accountant who thinks like a CFO."**
 5. **"Compliance is the baseline. Strategic advantage is my specialty."**
 6. **"Numbers don't lie. But they do tell stories—if you know how to read them."**
 7. **"Gold medalist precision. Entrepreneurial obsession. Your growth partner."**
@@ -125,14 +125,14 @@ From tax planning to GST mastery, I've got you covered.
 
 ## 🎨 Label Text Options (Top Badge)
 
-1. **"CA Inter Gold Medalist | Your Financial Growth Architect"** ⭐ (Current)
-2. **"Gold Medalist CA Inter | Strategic Tax Specialist"**
-3. **"ICAI Certified Professional | Precision You Can Count On"**
-4. **"Elite CA Inter | Turning Compliance Into Competitive Edge"**
-5. **"Top 5% CA Inter Graduate | Enterprise-Grade Expertise"**
+1. **"Gold Medalist | Your Financial Growth Architect"** ⭐ (Current)
+2. **"Gold Medalist | Strategic Tax Specialist"**
+3. **"Certified Professional | Precision You Can Count On"**
+4. **"Elite Professional | Turning Compliance Into Competitive Edge"**
+5. **"Top Graduate | Enterprise-Grade Expertise"**
 6. **"Gold Medalist Accountant | Trusted by 50+ Businesses"**
-7. **"CA Inter Excellence | Your Strategic Finance Partner"**
-8. **"Chartered Accountancy Gold | Business Growth Strategist"**
+7. **"Excellence in Finance | Your Strategic Finance Partner"**
+8. **"Gold Medalist | Business Growth Strategist"**
 
 ---
 
@@ -141,7 +141,7 @@ From tax planning to GST mastery, I've got you covered.
 ### **Professional & Authoritative**
 - **Headline:** "Strategic Finance That Scales Your Business"
 - **Tagline:** "₹10L+ saved annually. 100% compliance guaranteed."
-- **Quote:** "Your business deserves a CA who thinks like a CFO."
+- **Quote:** "Your business deserves an accountant who thinks like a CFO."
 
 ### **Creative & Memorable**
 - **Headline:** "Where Numbers Tell Success Stories"
