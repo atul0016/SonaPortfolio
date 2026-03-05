@@ -1722,6 +1722,329 @@ body {
 }
 
 /* ==========================================
+   NEW SERVICE CATEGORIES
+   ========================================== */
+.services-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.service-category {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.service-category:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 40px rgba(108, 99, 255, 0.15);
+}
+
+.category-header {
+    padding: 2rem 2.5rem;
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(124, 58, 237, 0.05));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.category-title {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin: 0 0 0.3rem 0;
+}
+
+.category-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.category-content {
+    padding: 2.5rem;
+}
+
+/* Pricing Tables */
+.pricing-table {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.pricing-section {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pricing-section-title {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    font-weight: 600;
+}
+
+.pricing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    gap: 1rem;
+}
+
+.pricing-item:last-child {
+    border-bottom: none;
+}
+
+.service-name {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    flex: 1;
+    line-height: 1.4;
+}
+
+.service-price {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+    color: #10B981;
+}
+
+/* Retainer Plans */
+.retainer-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.retainer-plan {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.retainer-plan:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.2);
+}
+
+.retainer-plan.featured {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(124, 58, 237, 0.05));
+}
+
+.plan-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.plan-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.plan-header i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.plan-header h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.plan-price {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.plan-price span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.plan-features {
+    list-style: none;
+}
+
+.plan-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.plan-features i {
+    color: #10B981;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Category CTA Button */
+.category-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    margin: 1.5rem 2.5rem 2rem;
+    transition: all var(--transition-base);
+}
+
+.category-cta:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(108, 99, 255, 0.4);
+}
+
+.category-cta i {
+    transition: transform var(--transition-base);
+}
+
+.category-cta:hover i {
+    transform: translateX(5px);
+}
+
+/* Service Benefits */
+.service-benefits {
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.benefits-title {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.benefit-item {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: all var(--transition-base);
+}
+
+.benefit-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.15);
+}
+
+.benefit-item i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.benefit-item h4 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+}
+
+.benefit-item p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Responsive Design for Service Categories */
+@media (max-width: 768px) {
+    .category-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .category-content {
+        padding: 1.5rem;
+    }
+
+    .pricing-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .service-price {
+        font-size: 1.1rem;
+    }
+
+    .retainer-plans {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-price {
+        font-size: 1.8rem;
+    }
+
+    .category-cta {
+        width: calc(100% - 3rem);
+        justify-content: center;
+        margin: 1.5rem 1.5rem 1.5rem;
+    }
+}
+
+/* ==========================================
    EXPERIENCE SECTION
    ========================================== */
 .experience {

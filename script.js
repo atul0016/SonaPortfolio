@@ -108,13 +108,13 @@ let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
-    
+
     if (currentScroll > 100) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
-    
+
     lastScroll = currentScroll;
 });
 
@@ -131,10 +131,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 top: offsetTop,
                 behavior: 'smooth'
             });
-            
+
             // Close mobile menu if open
             navMenu.classList.remove('active');
-            
+
             // Update active link
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.classList.remove('active');
@@ -152,7 +152,7 @@ const navMenu = document.getElementById('navMenu');
 
 navToggle.addEventListener('click', () => {
     navMenu.classList.toggle('active');
-    
+
     // Animate toggle button
     const spans = navToggle.querySelectorAll('span');
     if (navMenu.classList.contains('active')) {
@@ -186,7 +186,7 @@ let typingSpeed = 100;
 
 function typeEffect() {
     const currentTitle = titles[titleIndex];
-    
+
     if (isDeleting) {
         typingText.textContent = currentTitle.substring(0, charIndex - 1);
         charIndex--;
@@ -196,7 +196,7 @@ function typeEffect() {
         charIndex++;
         typingSpeed = 100;
     }
-    
+
     if (!isDeleting && charIndex === currentTitle.length) {
         isDeleting = true;
         typingSpeed = 2000; // Pause at end
@@ -205,7 +205,7 @@ function typeEffect() {
         titleIndex = (titleIndex + 1) % titles.length;
         typingSpeed = 500; // Pause before next word
     }
-    
+
     setTimeout(typeEffect, typingSpeed);
 }
 
@@ -226,7 +226,7 @@ const animateCounter = (counter) => {
     const duration = 2000;
     const increment = target / (duration / 16);
     let current = 0;
-    
+
     const updateCounter = () => {
         current += increment;
         if (current < target) {
@@ -236,7 +236,7 @@ const animateCounter = (counter) => {
             counter.textContent = target + '+';
         }
     };
-    
+
     updateCounter();
 };
 
@@ -294,7 +294,7 @@ document.querySelectorAll('.service-card').forEach(card => {
             ease: 'power2.out'
         });
     });
-    
+
     card.addEventListener('mouseleave', () => {
         gsap.to(card, {
             y: 0,
@@ -307,7 +307,7 @@ document.querySelectorAll('.service-card').forEach(card => {
 // Scroll Trigger Animations
 gsap.utils.toArray('section').forEach((section, index) => {
     const heading = section.querySelector('.section-header');
-    
+
     if (heading) {
         gsap.from(heading, {
             scrollTrigger: {
@@ -389,7 +389,7 @@ AOS.init({
 });
 
 // ==========================================
-// CONTACT FORM HANDLING (with Formspree Integration)
+// CONTACT FORM HANDLING (with Web3Forms Integration)
 // ==========================================
 const contactForm = document.getElementById('contactForm');
 const formMessage = document.getElementById('formMessage');
@@ -397,52 +397,69 @@ const formMessage = document.getElementById('formMessage');
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         const formData = new FormData(contactForm);
         const submitButton = contactForm.querySelector('button[type="submit"]');
         const originalText = submitButton.innerHTML;
-        
+
         // Show loading state
         submitButton.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin"></i>';
         submitButton.disabled = true;
-        
+
         try {
-            // Submit to Formspree
-            const response = await fetch(contactForm.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+            // Submit to Web3Forms
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
             });
-            
+
+            const data = await response.json();
+
             if (response.ok) {
                 // Success message
                 formMessage.style.display = 'block';
                 formMessage.className = 'form-message success';
                 formMessage.innerHTML = '<i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully. I will get back to you soon.';
-                
+
                 // Reset form
                 contactForm.reset();
-                
+
                 // Hide message after 5 seconds
                 setTimeout(() => {
                     formMessage.style.display = 'none';
                 }, 5000);
             } else {
-                const data = await response.json();
-                if (data.errors) {
-                    formMessage.style.display = 'block';
-                    formMessage.className = 'form-message error';
-                    formMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + data.errors.map(error => error.message).join(', ');
-                } else {
-                    throw new Error('Form submission failed');
-                }
+                // Error from Web3Forms API
+                formMessage.style.display = 'block';
+                formMessage.className = 'form-message error';
+                formMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Error: ' + (data.message || 'Form submission failed');
             }
         } catch (error) {
+            // Network error or other issues
+            const name = formData.get('name') || '';
+            const email = formData.get('email') || '';
+            const service = formData.get('service') || '';
+            const message = formData.get('message') || '';
+            const phone = formData.get('phone') || '';
+
+            const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${message}`);
+            const mailtoLink = `mailto:sonali_acc@outlook.com?subject=${encodeURIComponent('Portfolio Contact from ' + name)}&body=${mailtoBody}`;
+
             formMessage.style.display = 'block';
             formMessage.className = 'form-message error';
-            formMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Oops! Something went wrong. Please try again or email me directly at sonali_acc@outlook.com';
+            formMessage.innerHTML = `
+                <div style="margin-bottom: 15px;">
+                    <i class="fas fa-exclamation-circle"></i> <strong>Something went wrong. Please try again.</strong>
+                </div>
+                <div style="font-size: 0.9rem; line-height: 1.6;">
+                    <p style="margin-top: 15px;"><strong>Alternative ways to contact:</strong></p>
+                    <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="${mailtoLink}" style="background: var(--gradient-primary); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-envelope"></i> Email Directly
+                        </a>
+                    </div>
+                </div>
+            `;
         } finally {
             // Reset button
             submitButton.innerHTML = originalText;
@@ -479,12 +496,12 @@ const navLinks = document.querySelectorAll('.nav-link');
 
 function highlightNavigation() {
     const scrollY = window.pageYOffset;
-    
+
     sections.forEach(section => {
         const sectionHeight = section.offsetHeight;
         const sectionTop = section.offsetTop - 100;
         const sectionId = section.getAttribute('id');
-        
+
         if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
             navLinks.forEach(link => {
                 link.classList.remove('active');
@@ -516,7 +533,7 @@ if (window.innerWidth > 768) {
         display: none;
     `;
     document.body.appendChild(cursor);
-    
+
     const cursorFollower = document.createElement('div');
     cursorFollower.className = 'cursor-follower';
     cursorFollower.style.cssText = `
@@ -531,24 +548,24 @@ if (window.innerWidth > 768) {
         display: none;
     `;
     document.body.appendChild(cursorFollower);
-    
+
     document.addEventListener('mousemove', (e) => {
         cursor.style.display = 'block';
         cursorFollower.style.display = 'block';
-        
+
         gsap.to(cursor, {
             x: e.clientX,
             y: e.clientY,
             duration: 0.1
         });
-        
+
         gsap.to(cursorFollower, {
             x: e.clientX,
             y: e.clientY,
             duration: 0.3
         });
     });
-    
+
     // Cursor hover effects
     document.querySelectorAll('a, button, .service-card, .skill-tag').forEach(element => {
         element.addEventListener('mouseenter', () => {
@@ -557,7 +574,7 @@ if (window.innerWidth > 768) {
             cursorFollower.style.transform = 'scale(1.5)';
             cursorFollower.style.background = '#FF6584';
         });
-        
+
         element.addEventListener('mouseleave', () => {
             cursor.style.transform = 'scale(1)';
             cursor.style.borderColor = '#6C63FF';
@@ -597,13 +614,13 @@ function handleScroll(scrollPos) {
 
 document.addEventListener('scroll', () => {
     lastKnownScrollPosition = window.scrollY;
-    
+
     if (!ticking) {
         window.requestAnimationFrame(() => {
             handleScroll(lastKnownScrollPosition);
             ticking = false;
         });
-        
+
         ticking = true;
     }
 });
@@ -635,7 +652,7 @@ function debounce(func, wait) {
 const handleResize = debounce(() => {
     // Refresh AOS
     AOS.refresh();
-    
+
     // Refresh ScrollTrigger
     ScrollTrigger.refresh();
 }, 250);
@@ -665,7 +682,7 @@ const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLe
 document.addEventListener('keydown', (e) => {
     konamiCode.push(e.key);
     konamiCode = konamiCode.slice(-10);
-    
+
     if (konamiCode.join('') === konamiSequence.join('')) {
         // Activate special effect
         document.body.style.animation = 'rainbow 2s linear infinite';
@@ -705,17 +722,17 @@ themeToggle.addEventListener('change', () => {
         body.classList.remove('dark-theme');
         body.classList.add('light-theme');
         localStorage.setItem('theme', 'light');
-        
+
         // Animate theme transition
         body.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
     } else {
         body.classList.remove('light-theme');
         body.classList.add('dark-theme');
         localStorage.setItem('theme', 'dark');
-        
+
         body.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
     }
-    
+
     // Add jelly effect
     const label = document.querySelector('.theme-toggle-label');
     label.style.transform = 'scale(1.1)';
@@ -729,11 +746,11 @@ themeToggle.addEventListener('change', () => {
 // ==========================================
 function createInteractiveStats() {
     const statItems = document.querySelectorAll('.stat-item');
-    
+
     statItems.forEach((item, index) => {
         const statNumber = item.querySelector('.stat-number');
         const statBar = item.querySelector('.stat-bar-fill');
-        
+
         // Make stats interactive on hover
         item.addEventListener('mouseenter', () => {
             item.style.transform = 'translateY(-5px) scale(1.05)';
@@ -742,7 +759,7 @@ function createInteractiveStats() {
                 statBar.style.boxShadow = '0 0 30px rgba(37, 99, 235, 0.8)';
             }
         });
-        
+
         item.addEventListener('mouseleave', () => {
             item.style.transform = 'translateY(0) scale(1)';
             if (statBar) {
@@ -762,13 +779,13 @@ const serviceCards = document.querySelectorAll('.service-card');
 
 serviceCards.forEach(card => {
     let isFlipped = false;
-    
+
     card.addEventListener('click', (e) => {
         // Prevent flip if clicking on link
         if (e.target.closest('.service-link')) {
             return;
         }
-        
+
         const inner = card.querySelector('.service-card-inner');
         if (inner) {
             isFlipped = !isFlipped;
@@ -779,7 +796,7 @@ serviceCards.forEach(card => {
             }
         }
     });
-    
+
     // Add touch support for mobile
     card.addEventListener('touchstart', () => {
         card.classList.add('touch-active');
@@ -792,11 +809,11 @@ serviceCards.forEach(card => {
 window.addEventListener('scroll', () => {
     const scrolled = window.pageYOffset;
     const glassCards = document.querySelectorAll('.glass-card');
-    
+
     glassCards.forEach((card, index) => {
         const cardTop = card.offsetTop;
         const cardHeight = card.offsetHeight;
-        
+
         if (scrolled > cardTop - window.innerHeight + cardHeight / 2) {
             card.style.opacity = '1';
             card.style.transform = 'translateY(0)';
@@ -811,7 +828,7 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
-            
+
             // Add stagger effect
             const delay = Array.from(entry.target.parentElement.children).indexOf(entry.target) * 100;
             setTimeout(() => {
@@ -837,12 +854,12 @@ const blobs = document.querySelectorAll('.blob');
 window.addEventListener('mousemove', (e) => {
     const mouseX = e.clientX / window.innerWidth;
     const mouseY = e.clientY / window.innerHeight;
-    
+
     blobs.forEach((blob, index) => {
         const speed = (index + 1) * 20;
         const x = (mouseX - 0.5) * speed;
         const y = (mouseY - 0.5) * speed;
-        
+
         blob.style.transform = `translate(${x}px, ${y}px)`;
     });
 });
@@ -876,13 +893,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         if (href !== '#' && document.querySelector(href)) {
             e.preventDefault();
             const target = document.querySelector(href);
-            
+
             // Add smooth scroll with easing
             target.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
             });
-            
+
             // Add visual feedback
             target.style.animation = 'pulse 0.5s ease';
             setTimeout(() => {
