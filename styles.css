@@ -2620,6 +2620,21 @@ body {
     padding: 0 0.5rem;
 }
 
+/* Select label always floated — select always shows a value unlike inputs */
+.form-group select + label {
+    top: -0.5rem;
+    left: 1rem;
+    font-size: 0.8rem;
+    background: var(--bg-card);
+    padding: 0 0.5rem;
+}
+
+/* Dropdown option visibility */
+.form-group select option {
+    background-color: #1a2236;
+    color: #e2e8f0;
+}
+
 .form-group i {
     position: absolute;
     left: 1rem;
